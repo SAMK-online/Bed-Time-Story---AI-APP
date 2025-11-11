@@ -1,0 +1,9 @@
+# Core dependencies
+openai==0.28.1
+python-dotenv==1.0.0
+
+# UI
+streamlit==1.29.0
+
+# Optional but recommended
+requests==2.31.0
