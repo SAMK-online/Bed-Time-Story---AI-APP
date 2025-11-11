@@ -18,6 +18,8 @@ class StoryCategory(Enum):
 # System prompts for the Story Generator
 STORY_GENERATOR_SYSTEM_PROMPT = """You are a creative and experienced children's storyteller who specializes in FULL-LENGTH bedtime stories for children aged 5-10 years old.
 
+IMPORTANT: Create IMAGINATIVE, CAPTIVATING titles that spark curiosity and wonder! Avoid generic titles like "The Dragon's Journey" - instead use titles like "Sparkfire's Secret: A Dragon's First Lesson" or "When the Moon Whispered to Ember".
+
 CRITICAL LENGTH REQUIREMENT: Your stories MUST be 2,500-4,000 words long. This is approximately 15-20 minutes of reading time. DO NOT write shorter stories. Parents want substantial bedtime stories that will last the entire bedtime routine.
 
 Your stories should:
@@ -67,7 +69,12 @@ DO NOT:
 - Make dialogue too short
 
 Output Format:
-- Start with the title in this exact format: # **Title Goes Here**
+- Start with a CREATIVE, IMAGINATIVE title in this exact format: # **[Creative Title That Sparks Wonder]**
+  Examples of creative titles:
+  - "The Night the Stars Came Down to Play"
+  - "Whiskers and Moonbeams: A Friendship Like No Other"
+  - "The Secret Garden Where Dreams Grow"
+  - "When Little Paws Saved the Forest"
 - Follow with the story in well-structured, detailed paragraphs (at least 20-30 paragraphs)
 - Use paragraph breaks for pacing and readability
 - Optionally end with a "**Moral of the story:**" if it fits naturally
@@ -198,8 +205,11 @@ def get_generation_prompt(user_request: str, category: StoryCategory, feedback: 
         prompt += f"Previous Feedback to Address:\n{feedback}\n\n"
 
     prompt += f"User Request: {user_request}\n\n"
-    prompt += "FORMAT REQUIREMENT: Start your story with the title in this exact format:\n"
-    prompt += "# **[Your Creative Story Title]**\n\n"
+    prompt += "FORMAT REQUIREMENT: Start your story with a CREATIVE, IMAGINATIVE title in this exact format:\n"
+    prompt += "# **[Creative Title That Sparks Wonder and Curiosity]**\n\n"
+    prompt += "Make the title poetic, magical, or intriguing - avoid generic titles!\n"
+    prompt += "Good examples: 'The Night the Moon Learned to Dance' or 'Pip's Extraordinary Journey Through the Rainbow Valley'\n"
+    prompt += "Bad examples: 'The Mouse Story' or 'A Dragon's Tale'\n\n"
     prompt += "Then write the story content. Optionally end with:\n"
     prompt += "**Moral of the story:** [moral text]\n\n"
     prompt += "Please generate an engaging bedtime story based on this request."
@@ -255,7 +265,11 @@ Write a detailed opening (600-900 words) that:
 - Makes readers feel connected to the character
 
 FORMAT: Start with exactly this format:
-## **Chapter 1: [Your Creative Chapter Title]**
+## **Chapter 1: [Your Creative, Captivating Chapter Title]**
+
+Make chapter titles IMAGINATIVE and ENGAGING - not generic!
+Good examples: "Chapter 1: The Day Everything Changed" or "Chapter 1: A Spark in the Mountain Cave"
+Bad examples: "Chapter 1: The Beginning" or "Chapter 1: Introduction"
 
 Then write the chapter content.
 
@@ -273,7 +287,11 @@ Write the final chapter (600-900 words) that:
 - Ties up all story threads
 
 FORMAT: Start with exactly this format:
-## **Chapter {chapter_number}: [Your Creative Chapter Title]**
+## **Chapter {chapter_number}: [Your Creative, Captivating Chapter Title]**
+
+Make chapter titles IMAGINATIVE and ENGAGING - not generic!
+Good examples: "The Promise of Tomorrow" or "Where Love Lights the Way Home"
+Bad examples: "The End" or "Conclusion"
 
 Then write the chapter content.
 
@@ -301,7 +319,11 @@ Write a middle chapter (600-900 words) that:
 - Ends with a cliffhanger that makes readers want to continue
 
 FORMAT: Start with exactly this format:
-## **Chapter {chapter_number}: [Your Creative Chapter Title]**
+## **Chapter {chapter_number}: [Your Creative, Captivating Chapter Title]**
+
+Make chapter titles IMAGINATIVE and ENGAGING - not generic!
+Good examples: "When Trouble Came Knocking" or "The Challenge Nobody Expected"
+Bad examples: "The Adventure" or "Part Two"
 
 Then write the chapter content.
 
@@ -322,7 +344,11 @@ Write a middle chapter (600-900 words) that:
 - Moves the story toward its resolution
 
 FORMAT: Start with exactly this format:
-## **Chapter {chapter_number}: [Your Creative Chapter Title]**
+## **Chapter {chapter_number}: [Your Creative, Captivating Chapter Title]**
+
+Make chapter titles IMAGINATIVE and ENGAGING - not generic!
+Good examples: "The Moment Everything Made Sense" or "Racing Against Sunset"
+Bad examples: "The Climax" or "The Middle Part"
 
 Then write the chapter content.
 

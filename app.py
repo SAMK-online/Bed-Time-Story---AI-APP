@@ -297,15 +297,6 @@ def main():
             else:
                 st.warning("Please enter what you'd like to change about the story.")
 
-    # Footer
-    st.markdown("---")
-    st.markdown(
-        "<div style='text-align: center; color: gray;'>"
-        "Made with ❤️ using GPT-3.5-turbo | Age-appropriate stories for children 5-10 years old"
-        "</div>",
-        unsafe_allow_html=True,
-    )
-
 
 if __name__ == "__main__":
     main()
